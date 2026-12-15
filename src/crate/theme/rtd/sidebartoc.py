@@ -122,14 +122,19 @@ def _generate_crate_navigation_html(context):
     parts.append('</div>')
     parts.append('</li>')
 
-    # Driver projects use a standalone primary navigation
+    # Driver and integration projects use a standalone primary navigation
+    back_link = None
     if project in ['CrateDB JDBC', 'CrateDB Npgsql', 'CrateDB DBAL', 'CrateDB PDO', 'CrateDB Python', 'SQLAlchemy Dialect']:
+        back_link = ('/projects/guide/connect/', 'All database drivers')
+    elif project == 'CrateDB Grafana Datasource':
+        back_link = ('/projects/guide/integrate/grafana/', 'Grafana integration')
+    if back_link:
         current_class = ' class="current"' if pagename == master_doc else ''
         parts.append(f'<li{current_class}>')
         parts.append(f'<a class="current-active" href="{master_path}">Documentation</a>')
         parts.append(_get_toctree())
         parts.append('</li>')
-        parts.append('<li class="navleft-item border-top"><a href="/projects/guide/connect/">All database drivers</a></li>')
+        parts.append(f'<li class="navleft-item border-top"><a href="{back_link[0]}">{back_link[1]}</a></li>')
         return ''.join(parts)
 
     # Add Guide's toctree entries (Overview, Getting Started, captions, etc.)
