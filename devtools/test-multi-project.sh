@@ -47,6 +47,7 @@ PROJECTS=(
     "../crate-pdo:pdo"
     "../crate-dbal:dbal"
     "../sqlalchemy-cratedb:sqlalchemy-cratedb"
+    "../cratedb-grafana-datasource:cratedb-grafana-datasource"
 )
 
 # Colors
