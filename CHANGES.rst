@@ -5,6 +5,10 @@ CHANGES
 
 Unreleased
 ----------
+
+
+2026/12/21 0.51.3
+-----------------
 - Added ``cratedb-grafana-datasource`` project configuration with a standalone
   navigation
 
